@@ -208,9 +208,33 @@ export function RainbowPicture() {
   );
 }
 
+export function HousePicture() {
+  return (
+    <>
+      <R id="sky" d="M 0 0 H 800 V 600 H 0 Z" noPop />
+      <R id="sun" d={circlePath(120, 95, 52)} />
+      <R id="sun-rays" d={sunRaysPath(120, 95, 62, 92)} sw={3} />
+      <R id="cloud-l" d={cloudPath(285, 105, 0.78)} />
+      <R id="cloud-r" d={cloudPath(645, 120, 0.82)} />
+      <R id="grass" d="M 0 430 C 190 410 335 438 470 426 C 625 414 730 434 800 420 L 800 600 L 0 600 Z" noPop />
+      <R id="path" d="M 336 600 L 474 600 L 445 460 L 365 460 Z" />
+      <R id="roof" d="M 236 286 L 400 160 L 564 286 L 546 312 L 254 312 Z" />
+      <R id="house-body" d="M 270 286 H 530 V 478 H 270 Z" />
+      <R id="door" d="M 360 372 H 440 V 478 H 360 Z" />
+      <R id="doorknob" d={circlePath(426, 429, 6)} sw={3} />
+      <R id="window-l" d="M 302 332 H 372 V 402 H 302 Z" />
+      <R id="window-r" d="M 428 332 H 498 V 402 H 428 Z" />
+      <D d="M 337 332 V 402 M 302 367 H 372 M 463 332 V 402 M 428 367 H 498" sw={3} />
+      {flower("flower-1", 120, 528)}
+      {flower("flower-2", 682, 532)}
+    </>
+  );
+}
+
 export const PICTURES = [
   { id: "unicorn", name: "Unicorn", emoji: "🦄", Component: UnicornPicture },
   { id: "rainbow", name: "Rainbow", emoji: "🌈", Component: RainbowPicture },
+  { id: "house", name: "House", emoji: "🏠", Component: HousePicture },
 ] as const;
 
 export type PictureId = (typeof PICTURES)[number]["id"];
