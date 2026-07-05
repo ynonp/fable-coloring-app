@@ -34,6 +34,7 @@ export default function ColoringApp() {
   const [fillsByPicture, setFillsByPicture] = useState<Record<PictureId, Fills>>({
     unicorn: {},
     rainbow: {},
+    house: {},
   });
   const [selected, setSelected] = useState<string>("#ec4899");
   const [history, setHistory] = useState<{ picture: PictureId; fills: Fills }[]>([]);
